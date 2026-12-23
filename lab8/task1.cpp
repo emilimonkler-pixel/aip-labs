@@ -52,7 +52,6 @@ void createSampleFilesIfMissing() {
     }
 }
 
-// Первая функция: перевод текстовых файлов в бинарные
 void textToBinary() {
     createSampleFilesIfMissing();
 
@@ -90,9 +89,7 @@ void textToBinary() {
     out2.close();
 }
 
-// Вторая функция: сортировка, слияние в M1.bin, меню и запись в M2.bin
 void processBinaryData() {
-    // 1. Первый файл считываем в память и сортируем по зачетке
     ifstream f1("students.bin", ios::binary);
     StudentInfo st[100];
     int n = 0;
@@ -107,7 +104,6 @@ void processBinaryData() {
         }
     }
 
-    // 2. Второй файл сортируем прямо на диске (без загрузки целиком в память)
     fstream f2("marks.bin", ios::in | ios::out | ios::binary);
     f2.seekg(0, ios::end);
     int m = f2.tellg() / sizeof(MarksInfo);
@@ -125,7 +121,6 @@ void processBinaryData() {
         }
     }
 
-    // 3. Слияние за O(n + m) в M1.bin
     ofstream m1("M1.bin", ios::binary);
     int i = 0, j = 0;
     MarksInfo curM;
@@ -153,7 +148,6 @@ void processBinaryData() {
     f2.close();
     m1.close();
 
-    // Загрузка M1.bin в оперативную память
     ifstream inM1("M1.bin", ios::binary);
     FullRecord arr[100];
     int count = 0;
@@ -252,7 +246,6 @@ void processBinaryData() {
     outM2.close();
 }
 
-// Третья функция: преобразование M2.bin в текстовый файл result.txt
 void binaryToText() {
     ifstream in("M2.bin", ios::binary);
     ofstream out("result.txt");
